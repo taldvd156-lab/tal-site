@@ -106,6 +106,7 @@ button{font:inherit;color:inherit}
 .w .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:6px;color:var(--mute);font-size:13px;letter-spacing:.1em}
 .w .meta b{font-weight:400;color:var(--acc);opacity:0;transition:opacity .3s}
 .w:hover .meta b{opacity:1}
+.w .kg3{position:absolute;inset:0;display:flex;gap:3px;background:#000}.w .kg3 video{position:static;flex:1;min-width:0;height:100%;object-fit:cover}
 .w .lau{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:14px}
 .w .lau img{height:48px;width:auto;opacity:.88}
 @media(max-width:640px){.w .lau{gap:6px 12px}.w .lau img{height:38px}}
@@ -418,6 +419,7 @@ const GROUPS=[
  {key:"jk",t:"Judith Katz · Hoshvim Tov Podcast",c:"m",yt:1,yp:"hm_YSXVdvBI",mode:"yt",
   items:[V("hm_YSXVdvBI",600),V("TRyXRJu8mNA",900),V("1s2VkyCcWTo",700),V("DICz43hpRcI",800),V("2auzJSBdrAA",650)],
   seq:["9JLF_xtEnSE","yO_w7z3hXO4","DICz43hpRcI","5_ZZjllemRM","YFsjuCDWE2g","1s2VkyCcWTo","2iYhmkFVD-U","d6PNxx8M-tw","AmNAsotKn_g","hm_YSXVdvBI","66MEzkdLwuE","OwcTOL9FV4g","fw3FpAkQigY","-k1NYNR34EI","TRyXRJu8mNA","NQA1fu8k8MQ","cROXqUt8DIY","dafPqEc3m6M","2auzJSBdrAA"]}
+ ,{key:"kg",t:"Kshe'ehiye Gadol · When I Grow Up Podcast",c:"m",loc:["a","b","c"],files:["kg/1.mp4","kg/2.mp4","kg/3.mp4","kg/4.mp4","kg/5.mp4"],meta:"PODCAST · 5 VIDEOS"}
 ];
 // preview segments for single films: [start, length]
 const SEG={"1052525314":[240,30],"1059411393":[99,40],"986414888":[345,35],"1063209339":[505,35],"1223057848":[38,32],"948483991":[165,35],"1223058106":[36,30],"1223057847":[6,30],"1223064400":[5,32],"893608345":[8,82],"1038245411":[20,45],"1039025899":[9,35],"1038244348":[128,45],"1054944041":[40,45],"859532042":[160,50],"1083772199":[97,40],"1062748978":[280,40],"955416672":[90,40],"948215140":[60,35],"923674640":[120,35],"1014225242":[30,40]};
@@ -427,12 +429,12 @@ const tag=(a,c)=>a.map(x=>({id:x[0],t:x[1],p:x[2],v:x[3],d:x[4],c,r:R[x[0]]||(x[
 const SIGNS=x=>x[0]==="893608345"?[x[0],"Tel Aviv-Yafo Municipality · Signs",x[2],x[3],x[4]]:x;
 const ALL=[...GROUPS.filter(g=>g.c==="c"),...tag(COM.filter(x=>!grouped.has(x[0])).map(SIGNS),"c"),...GROUPS.filter(g=>g.c==="m"),...tag(CLIP.filter(x=>x[0]!=="893608345"),"m"),...tag([["1063209339","In Another Day","1990269550-7051f7cd2de0ee1f7e901c275a071c211930c36cc6a3e77cc0af868201b68999",0,684],...FILM].filter(x=>NARR.has(x[0])),"f").map(w=>w.id==="1063209339"?{...w,meta:"NARRATIVE · CINEMATOGRAPHY",laurels:["mardelplata","katze"]}:w)];
 const FL={key:"fl",laurels:["tisff-audience","tisff-critics","sedicicorto","austin"],t:"Fully Loaded",c:"f",trailer:"trailer.mp4",prev:"fl-preview.mp4",poster:"fl-poster.jpg",href:"https://fullyloadedbetenmelea.netlify.app"};
-const SEL=["fl","g1m","gem","1223057848","soho","mondial","gsoc","948483991","1223058106","1052525314","1063209339","jk","1223057847","1059411393","1223064400","spot","986414888","moveo","air","893608345","fg"];
+const SEL=["fl","g1m","gem","1223057848","soho","mondial","gsoc","948483991","1223058106","1052525314","1063209339","jk","kg","1223057847","1059411393","1223064400","spot","986414888","moveo","air","893608345","fg"];
 const byKey=k=>k==="fl"?FL:ALL.find(w=>(w.key||w.id)===k);
 const CAT={c:"COMMERCIAL",m:"MUSIC VIDEO & PODCAST",f:"NARRATIVE"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LIVE=!self.claude; // the Claude preview blocks Vimeo and YouTube; the live site plays everything
-const thumb=w=>w.poster?`<img alt="" src="${w.poster}" onerror="this.remove()"><video muted loop playsinline autoplay preload="metadata" poster="${w.poster}" src="${w.prev}"></video>`
+const thumb=w=>w.loc?`<span class="kg3">${w.loc.map(p=>`<video muted loop playsinline autoplay preload="metadata" poster="kg/p${p}.jpg" src="kg/p${p}.mp4"></video>`).join("")}</span>`:w.poster?`<img alt="" src="${w.poster}" onerror="this.remove()"><video muted loop playsinline autoplay preload="metadata" poster="${w.poster}" src="${w.prev}"></video>`
  :w.yp?`<img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(w.yp)}/hqdefault.jpg" onerror="this.remove()">`
  :w.p?`<img loading="lazy" alt="" src="https://i.vimeocdn.com/video/${esc(w.p)}-d_960x540?region=us" onerror="this.remove()">`:"";
 const card=w=>{const i=w.t.indexOf(" · "),k=i>0?w.t.slice(0,i):"",n=i>0?w.t.slice(i+3):w.t;
@@ -484,7 +486,7 @@ const MOUNT={
   st.t=setInterval(()=>{L[i].classList.remove("on");i=(i+1)%L.length;L[i].classList.add("on")},3800)}
 };
 const state=new WeakMap();
-const mount=btn=>{const w=byKey(btn.dataset.k),pv=btn.querySelector(".pv");if(!w||w.poster||state.has(btn))return;
+const mount=btn=>{const w=byKey(btn.dataset.k),pv=btn.querySelector(".pv");if(!w||w.poster||w.loc||state.has(btn))return;
  const st={p:[],t:0};state.set(btn,st);(MOUNT[w.mode]||MOUNT.single)(w,pv,st);if(hasV()||w.yt)st.f=setTimeout(()=>pv.classList.add("ok"),6000)};
 const unmount=btn=>{const st=state.get(btn);if(!st)return;clearInterval(st.t);clearTimeout(st.t);clearTimeout(st.f);clearTimeout(st.g);clearInterval(st.k);st.p.forEach(p=>p.destroy().catch(()=>{}));
  const pv=btn.querySelector(".pv");pv.innerHTML="";pv.className="pv";state.delete(btn)};
@@ -524,10 +526,13 @@ const playSet=w=>{let i=0;const n=w.seq.length;ln.hidden=lpv.hidden=n<2;
  ln.onclick=()=>go(i+1);lpv.onclick=()=>go(i-1);go(0);show()};
 const playTrailer=w=>{lt.textContent="Fully Loaded · Trailer";lv.textContent="Film website";lv.href=w.href;ln.hidden=lpv.hidden=true;lb.classList.remove("v");
  lf.innerHTML=`<video src="${w.trailer}" poster="${w.poster}" controls autoplay playsinline></video>`;show()};
+const playLocal=w=>{let i=0;const n=w.files.length;ln.hidden=lpv.hidden=n<2;lb.classList.add("v");lv.textContent="Instagram";lv.href="https://www.instagram.com/when_igrow_up/";
+ const go=k=>{i=(k+n)%n;lt.textContent=`${w.t} · ${i+1}/${n}`;lf.innerHTML=`<video src="${w.files[i]}" controls autoplay playsinline></video>`;lf.firstChild.onended=()=>{if(i<n-1)go(i+1)}};
+ ln.onclick=()=>go(i+1);lpv.onclick=()=>go(i-1);go(0);show()};
 const close=()=>{if(lp){lp.destroy().catch(()=>{});lp=null}lf.innerHTML="";lb.close?lb.close():lb.removeAttribute("open")};
 document.addEventListener("click",e=>{const r=e.target.closest("#reel");if(r)return playOne(r.dataset.id,r.dataset.t);
  const b=e.target.closest("button.w");if(!b)return;const w=byKey(b.dataset.k);if(!w)return;
- w.trailer?playTrailer(w):w.seq?playSet(w):playOne(w.id,w.t,w.v)});
+ w.trailer?playTrailer(w):w.files?playLocal(w):w.seq?playSet(w):playOne(w.id,w.t,w.v)});
 document.getElementById("lx").onclick=close;lb.addEventListener("close",()=>{if(lp){lp.destroy().catch(()=>{});lp=null}lf.innerHTML=""});
 lb.addEventListener("click",e=>{if(e.target===lb)close()});
 
