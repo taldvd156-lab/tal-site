@@ -400,7 +400,7 @@ const GROUPS=[
  {key:"g1m",t:"Google · One Minute Series",c:"c",p:"2240172349-de02111971d1e2b39805e547509cc0958aecf990dead517f56db2e6fcd3ac08c",mode:"layers",
   items:[V("1256967049",14),V("1256966859",22),{tri:["1256967035","1256966860","1256967247"],r:.5625,starts:[16,28,10]},V("1256967393",9)],
   seq:["1256967049","1256966859","1256967393","1256967035","1256966860","1256967247"]},
- {key:"gem",t:"Google Gemini · Gemini for Students",c:"c",p:"2240180360-fe5d349fd40e03e064e1352c090bd224dc9673b785adbd2e987e8c9496c49a1a",mode:"tri",v:1,
+ {key:"gem",t:"Google Gemini · Gemini for Students",c:"c",p:"2240174084-76551c8d3d3c7dd8caca6e77578c886304e1558331d20ef93e6587fe3e32778b",pp:"50% 26%",mode:"tri",v:1,
   items:[V("1256966702"),V("1256966744"),V("1256966730")],lead:1,seq:["1256966717","1256966702","1256966730","1256966665","1256966744"]},
  {key:"soho",t:"SohoAir · Commercials",c:"c",p:"2161602126-383ed31b25338ce9dd317c39390bf5ab39499c8f9ed6409d4aa8661d46fc803e",mode:"chain",
   items:[V("1195678967",0,6),V("1195678968",0,6),V("1195678969",0,6),V("1195678966",0,6),V("1223058071",2,10)],seq:["1195678967","1195678968","1195678969","1195678966","1223058071"]},
@@ -429,14 +429,14 @@ const tag=(a,c)=>a.map(x=>({id:x[0],t:x[1],p:x[2],v:x[3],d:x[4],c,r:R[x[0]]||(x[
 const SIGNS=x=>x[0]==="893608345"?[x[0],"Tel Aviv-Yafo Municipality · Signs",x[2],x[3],x[4]]:x;
 const ALL=[...GROUPS.filter(g=>g.c==="c"),...tag(COM.filter(x=>!grouped.has(x[0])).map(SIGNS),"c"),...GROUPS.filter(g=>g.c==="m"),...tag(CLIP.filter(x=>x[0]!=="893608345"),"m"),...tag([["1063209339","In Another Day","1990269550-7051f7cd2de0ee1f7e901c275a071c211930c36cc6a3e77cc0af868201b68999",0,684],...FILM].filter(x=>NARR.has(x[0])),"f").map(w=>w.id==="1063209339"?{...w,meta:"NARRATIVE · CINEMATOGRAPHY",laurels:["mardelplata","katze"]}:w)];
 const FL={key:"fl",laurels:["tisff-audience","tisff-critics","sedicicorto","austin"],t:"Fully Loaded",c:"f",trailer:"trailer.mp4",prev:"fl-preview.mp4",poster:"fl-poster.jpg",href:"https://fullyloadedbetenmelea.netlify.app"};
-const SEL=["fl","g1m","gem","1223057848","soho","mondial","gsoc","948483991","1223058106","1052525314","1063209339","jk","kg","spot","moveo","893608345"];
+const SEL=["fl","g1m","gem","1223057848","soho","mondial","gsoc","948483991","1052525314","1063209339","jk","spot","moveo","893608345"];
 const byKey=k=>k==="fl"?FL:ALL.find(w=>(w.key||w.id)===k);
 const CAT={c:"COMMERCIAL",m:"MUSIC VIDEO & PODCAST",f:"NARRATIVE"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LIVE=!self.claude; // the Claude preview blocks Vimeo and YouTube; the live site plays everything
 const thumb=w=>w.loc?`<span class="kg3">${w.loc.map(p=>`<video muted loop playsinline autoplay preload="metadata" poster="kg/p${p}.jpg" src="kg/p${p}.mp4"></video>`).join("")}</span>`:w.poster?`<img alt="" src="${w.poster}" onerror="this.remove()"><video muted loop playsinline autoplay preload="metadata" poster="${w.poster}" src="${w.prev}"></video>`
  :w.yp?`<img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(w.yp)}/hqdefault.jpg" onerror="this.remove()">`
- :w.p?`<img loading="lazy" alt="" src="https://i.vimeocdn.com/video/${esc(w.p)}-d_960x540?region=us" onerror="this.remove()">`:"";
+ :w.p?`<img loading="lazy" alt=""${w.pp?` style="object-position:${w.pp}"`:""} src="https://i.vimeocdn.com/video/${esc(w.p)}-d_${w.pp?"540x960":"960x540"}?region=us" onerror="this.remove()">`:"";
 const card=w=>{const i=w.t.indexOf(" · "),k=i>0?w.t.slice(0,i):"",n=i>0?w.t.slice(i+3):w.t;
  const head=w.key==="fl"?"FULLY LOADED":(k?k+" · "+n:n);
  const meta=w.meta?w.meta:w.key==="fl"?"NARRATIVE · AWARD WINNER":w.yt?"PODCAST · "+w.seq.length+" EPISODES":w.seq&&w.seq.length>1?CAT[w.c].split(" &")[0]+" · "+w.seq.length+" FILMS":CAT[w.c].split(" &")[0];
