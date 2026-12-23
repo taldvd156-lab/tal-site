@@ -397,7 +397,7 @@ const GROUPS=[
   items:[V("1256967049",14),V("1256966859",22),{tri:["1256967035","1256966860","1256967247"],r:.5625,starts:[16,28,10]},V("1256967393",9)],
   seq:["1256967049","1256966859","1256967393","1256967035","1256966860","1256967247"]},
  {key:"gem",t:"Google Gemini · Gemini for Students",c:"c",p:"2240180360-fe5d349fd40e03e064e1352c090bd224dc9673b785adbd2e987e8c9496c49a1a",mode:"tri",v:1,
-  items:[V("1256966702"),V("1256966717"),V("1256966730")],lead:1,endAt:12.2,seq:["1256966717","1256966702","1256966730","1256966665","1256966744"]},
+  items:[V("1256966702"),V("1256966717"),V("1256966730")],lead:1,seq:["1256966717","1256966702","1256966730","1256966665","1256966744"]},
  {key:"soho",t:"SohoAir · Commercials",c:"c",p:"2161602126-383ed31b25338ce9dd317c39390bf5ab39499c8f9ed6409d4aa8661d46fc803e",mode:"chain",
   items:[V("1195678967",0,6),V("1195678968",0,6),V("1195678969",0,6),V("1195678966",0,6),V("1223058071",2,10)],seq:["1195678967","1195678968","1195678969","1195678966","1223058071"]},
  {key:"mondial",t:"Google · Mondial TV Commercials",c:"c",p:"2196174568-872ca703c030076dd14b30e64957fe668785a9a40df687fce5cca641211d1fc3",mode:"chain",
@@ -454,10 +454,11 @@ const triGroup=(host,ids,r,st,starts,lead=0,endAt=0)=>{host.classList.add("trio"
   if(starts)return;let last=0;const L=P[lead],others=P.filter((p,k)=>k!==lead);
   // the middle film is the clock: the others follow it, and before its end card the side panels
   // fade out so a single end card closes the card, then all three come back together
-  L.on("timeupdate",e=>{const t=e.seconds;
-   if(t<last-1){host.classList.remove("end");others.forEach(p=>p.setCurrentTime(t).catch(()=>{}))}
-   else if(endAt&&t>=endAt)host.classList.add("end");
-   last=t})})};
+  // poll the clock (background players don't always report time) and pull the others back in line every loop
+  st.k=setInterval(()=>L.getCurrentTime().then(t=>{
+   if(t<last-1)others.forEach(p=>p.setCurrentTime(t).catch(()=>{}));
+   else if(endAt)host.classList.toggle("end",t>=endAt);
+   last=t}).catch(()=>{}),250)})};
 const MOUNT={
  single(w,pv,st){if(!hasV())return;const it=w.items?w.items[0]:V(w.id,...(SEG[w.id]||[0,0]));const {l,d}=layer(pv,R[it.id]||w.r);l.classList.add("on");
   const p=vplayer(d,it.id);st.p.push(p);p.ready().then(()=>it.start?p.setCurrentTime(it.start):0).then(()=>{keepSeg(p,it.start,it.len);ready(pv)}).catch(()=>{})},
@@ -482,7 +483,7 @@ const MOUNT={
 const state=new WeakMap();
 const mount=btn=>{const w=byKey(btn.dataset.k),pv=btn.querySelector(".pv");if(!w||w.poster||state.has(btn))return;
  const st={p:[],t:0};state.set(btn,st);(MOUNT[w.mode]||MOUNT.single)(w,pv,st);if(hasV()||w.yt)st.f=setTimeout(()=>pv.classList.add("ok"),6000)};
-const unmount=btn=>{const st=state.get(btn);if(!st)return;clearInterval(st.t);clearTimeout(st.t);clearTimeout(st.f);clearTimeout(st.g);st.p.forEach(p=>p.destroy().catch(()=>{}));
+const unmount=btn=>{const st=state.get(btn);if(!st)return;clearInterval(st.t);clearTimeout(st.t);clearTimeout(st.f);clearTimeout(st.g);clearInterval(st.k);st.p.forEach(p=>p.destroy().catch(()=>{}));
  const pv=btn.querySelector(".pv");pv.innerHTML="";pv.className="pv";state.delete(btn)};
 const io=LIVE&&"IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches?new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?mount(e.target):unmount(e.target)),{rootMargin:"1000px 0px"}):null;
 
