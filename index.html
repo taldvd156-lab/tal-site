@@ -106,6 +106,9 @@ button{font:inherit;color:inherit}
 .w .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:6px;color:var(--mute);font-size:13px;letter-spacing:.1em}
 .w .meta b{font-weight:400;color:var(--acc);opacity:0;transition:opacity .3s}
 .w:hover .meta b{opacity:1}
+.w .lau{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:14px}
+.w .lau img{height:48px;width:auto;opacity:.88}
+@media(max-width:640px){.w .lau{gap:6px 12px}.w .lau img{height:38px}}
 .more{display:flex;justify-content:center;margin-top:clamp(48px,7vw,96px)}
 .more button{background:none;border:1px solid var(--line);border-radius:999px;min-height:46px;padding:0 26px;color:var(--mute);cursor:pointer;font-size:14px}
 .more button:hover{color:var(--ink);border-color:#444}
@@ -408,8 +411,8 @@ const GROUPS=[
   items:[V("1153510972",6),V("1153511313",12),V("1062770927",20),V("1153510972",22)],seq:["1153510972","1153511313","1062770927","1063204439"]},
  {key:"moveo",t:"Moveo Medical · Product Films",c:"c",p:"2196174818-898979fdff1ca024656874a2540ccf6f95d2d11939831b1c882182db13a8e7e4",mode:"layers",
   items:[V("1223057970",6),V("1223256999",20),V("1223058010",4),V("1223057984",3)],seq:["1223057970","1223256999","1223058010","1223057984"]},
- {key:"air",t:"AirTaxi · Promotional Films",c:"c",p:"2240180143-3e846afe6fbebe336e45fb6433f7ac0db0dada3248a01e1f9acf84cbe128370e",mode:"single",
-  items:[V("1038245411",20,45)],seq:["1038245411","1038932484"]},
+ {key:"air",t:"AirTaxi · Promotional Films",c:"c",p:"1961214777-e4baa4a7fedc79d9ca9febfaf67bd3ea63fea6594e8a1ffd7f47a0ac00fc5d47",mode:"single",
+  items:[V("1038932484",42,36)],seq:["1038932484","1038245411"]},
  {key:"fg",t:"Fedrik & Gaston · Restaurant Spots",c:"c",p:"2240180225-b18caac0636402b3b95ce16f9d38cb89845efeab6e9a26057199afaa66652e77",mode:"chain",
   items:[V("1197633887",0,6),V("1197633889",0,6)],seq:["1197633887","1197633889"]},
  {key:"jk",t:"Judith Katz · Hoshvim Tov Podcast",c:"m",yt:1,yp:"hm_YSXVdvBI",mode:"yt",
@@ -422,8 +425,8 @@ const grouped=new Set(["1256967049","1256966859","1256967393","1256966717","1256
 const NARR=new Set(["1063209339","1052525314","986414888","955416672","1083772199","1062748978","948215140","923674640"]);
 const tag=(a,c)=>a.map(x=>({id:x[0],t:x[1],p:x[2],v:x[3],d:x[4],c,r:R[x[0]]||(x[3]?.8:16/9)}));
 const SIGNS=x=>x[0]==="893608345"?[x[0],"Tel Aviv-Yafo Municipality · Signs",x[2],x[3],x[4]]:x;
-const ALL=[...GROUPS.filter(g=>g.c==="c"),...tag(COM.filter(x=>!grouped.has(x[0])).map(SIGNS),"c"),...GROUPS.filter(g=>g.c==="m"),...tag(CLIP.filter(x=>x[0]!=="893608345"),"m"),...tag([["1063209339","In Another Day","1990269550-7051f7cd2de0ee1f7e901c275a071c211930c36cc6a3e77cc0af868201b68999",0,684],...FILM].filter(x=>NARR.has(x[0])),"f").map(w=>w.id==="1063209339"?{...w,meta:"NARRATIVE · CINEMATOGRAPHY · FESTIVAL SELECTION"}:w)];
-const FL={key:"fl",t:"Fully Loaded",c:"f",trailer:"trailer.mp4",prev:"fl-preview.mp4",poster:"fl-poster.jpg",href:"https://fullyloadedbetenmelea.netlify.app"};
+const ALL=[...GROUPS.filter(g=>g.c==="c"),...tag(COM.filter(x=>!grouped.has(x[0])).map(SIGNS),"c"),...GROUPS.filter(g=>g.c==="m"),...tag(CLIP.filter(x=>x[0]!=="893608345"),"m"),...tag([["1063209339","In Another Day","1990269550-7051f7cd2de0ee1f7e901c275a071c211930c36cc6a3e77cc0af868201b68999",0,684],...FILM].filter(x=>NARR.has(x[0])),"f").map(w=>w.id==="1063209339"?{...w,meta:"NARRATIVE · CINEMATOGRAPHY",laurels:["mardelplata","katze"]}:w)];
+const FL={key:"fl",laurels:["tisff-audience","tisff-critics","sedicicorto","austin"],t:"Fully Loaded",c:"f",trailer:"trailer.mp4",prev:"fl-preview.mp4",poster:"fl-poster.jpg",href:"https://fullyloadedbetenmelea.netlify.app"};
 const SEL=["fl","g1m","gem","1223057848","soho","mondial","gsoc","948483991","1223058106","1052525314","1063209339","jk","1223057847","1059411393","1223064400","spot","986414888","moveo","air","893608345","fg"];
 const byKey=k=>k==="fl"?FL:ALL.find(w=>(w.key||w.id)===k);
 const CAT={c:"COMMERCIAL",m:"MUSIC VIDEO & PODCAST",f:"NARRATIVE"};
@@ -435,7 +438,7 @@ const thumb=w=>w.poster?`<img alt="" src="${w.poster}" onerror="this.remove()"><
 const card=w=>{const i=w.t.indexOf(" · "),k=i>0?w.t.slice(0,i):"",n=i>0?w.t.slice(i+3):w.t;
  const head=w.key==="fl"?"FULLY LOADED":(k?k+" · "+n:n);
  const meta=w.meta?w.meta:w.key==="fl"?"NARRATIVE · AWARD WINNER":w.yt?"PODCAST · "+w.seq.length+" EPISODES":w.seq&&w.seq.length>1?CAT[w.c].split(" &")[0]+" · "+w.seq.length+" FILMS":CAT[w.c].split(" &")[0];
- return `<button class="w" type="button" data-k="${esc(w.key||w.id)}"><span class="im"><span class="ph">${esc(n)}</span>${thumb(w)}<span class="pv"></span></span><h3>${esc(head.toUpperCase())}</h3><span class="meta"><span>${meta}</span><b>PLAY →</b></span></button>`};
+ return `<button class="w" type="button" data-k="${esc(w.key||w.id)}"><span class="im"><span class="ph">${esc(n)}</span>${thumb(w)}<span class="pv"></span></span><h3>${esc(head.toUpperCase())}</h3><span class="meta"><span>${meta}</span><b>PLAY →</b></span>${w.laurels?`<span class="lau">${w.laurels.map(l=>`<img src="laurels/${l}.png" alt="" loading="lazy">`).join("")}</span>`:""}</button>`};
 
 // ---------- muted previews, mounted only while a card is on screen ----------
 const BG={background:true,muted:true,autoplay:true,loop:true,dnt:true,quality:"360p",autopause:false};
