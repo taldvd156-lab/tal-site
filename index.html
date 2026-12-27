@@ -76,7 +76,7 @@ button{font:inherit;color:inherit}
 .flt button:hover{color:var(--ink)}
 .flt button[aria-pressed=true]{color:var(--acc);border-color:#d9884f80;background:#d9884f12}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,3vw,40px);row-gap:clamp(40px,6vw,80px)}
-.grid .w:nth-child(even){margin-top:clamp(40px,8vw,110px)}
+.grid>:nth-child(even){margin-top:clamp(40px,8vw,110px)}
 .w{display:block;width:100%;background:none;border:0;padding:0;text-align:start;cursor:pointer}
 .w .im{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:3px;background:#111}
 .w .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
@@ -108,6 +108,8 @@ button{font:inherit;color:inherit}
 .w:hover .meta b{opacity:1}
 .w .kg3{position:absolute;inset:0;display:flex;gap:3px;background:#000}.w .kg3 video{position:static;flex:1;min-width:0;height:100%;object-fit:cover}
 .secs{display:block}.gs+.gs{margin-top:clamp(70px,10vw,140px)}.gh{display:flex;align-items:baseline;gap:14px;font-size:clamp(22px,2.6vw,34px);font-weight:900;letter-spacing:.02em;padding-bottom:18px;margin-bottom:clamp(28px,4vw,48px);border-bottom:1px solid #2a2622}.gh span{font-size:13px;font-weight:400;color:#8a8680;letter-spacing:.1em}
+.w .intro{position:absolute;inset:0;z-index:3;opacity:0;transition:opacity .6s ease;background:#000;pointer-events:none}.w .intro.on{opacity:1}.w .intro img,.w .intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cw .lnk{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:12px;letter-spacing:.14em}.cw .lnk a{color:#d9884f;text-decoration:none}.cw .lnk a:hover{color:#f0efe9}
 .w .sec{display:flex;align-items:center;gap:14px;margin-bottom:16px;font-size:12px;letter-spacing:.28em;color:#d9884f}.w .sec::after{content:"";flex:1;height:1px;background:#2a2622}
 .w .lau{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:14px}
 .w .lau img{height:48px;width:auto;opacity:.88}
@@ -115,7 +117,7 @@ button{font:inherit;color:inherit}
 .more{display:flex;justify-content:center;margin-top:clamp(48px,7vw,96px)}
 .more button{background:none;border:1px solid var(--line);border-radius:999px;min-height:46px;padding:0 26px;color:var(--mute);cursor:pointer;font-size:14px}
 .more button:hover{color:var(--ink);border-color:#444}
-@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.grid .w:nth-child(even){margin-top:0}}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.grid>:nth-child(even){margin-top:0}}
 </style>
 <style>
 .mq{border-block:1px solid var(--line);padding-block:clamp(26px,3.5vw,40px);overflow:hidden}
@@ -296,7 +298,7 @@ dialog .x{background:none;border:0;font-size:26px;width:44px;height:44px;cursor:
  .flt{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border:0;padding:0;margin-inline:-20px;padding-inline:20px;width:calc(100% + 40px)}
  .flt button{flex:none;border-color:#2a2a2a;min-height:40px;padding:0 16px;font-size:13px}
  .grid{grid-template-columns:minmax(0,1fr);row-gap:40px}
- .grid .w:nth-child(even){margin-top:0}
+ .grid>:nth-child(even){margin-top:0}
  .w h3{font-size:18px;margin-top:14px;line-height:1.15}
  .w .meta{font-size:12px}
  .w .meta b{opacity:1}
@@ -405,10 +407,10 @@ const GROUPS=[
   items:[V("856732161",38,40)],seq:["856732161","1038932484","1038245411"]},
  {key:"fg",t:"Fedrik & Gaston · Restaurant Spots",c:"c",p:"2240180225-b18caac0636402b3b95ce16f9d38cb89845efeab6e9a26057199afaa66652e77",mode:"chain",
   items:[V("1197633887",0,6),V("1197633889",0,6)],seq:["1197633887","1197633889"]},
- {key:"jk",t:"Judith Katz · Hoshvim Tov Podcast",c:"m",yt:1,yp:"hm_YSXVdvBI",mode:"yt",
+ {key:"jk",t:"Judith Katz · Hoshvim Tov Podcast",c:"m",intro:{i:"jk-intro.jpg",d:3},links:[["Watch on YouTube","https://www.youtube.com/@judithkatz"]],yt:1,yp:"hm_YSXVdvBI",mode:"yt",
   items:[V("hm_YSXVdvBI",600),V("TRyXRJu8mNA",900),V("1s2VkyCcWTo",700),V("DICz43hpRcI",800),V("2auzJSBdrAA",650)],
   seq:["9JLF_xtEnSE","yO_w7z3hXO4","DICz43hpRcI","5_ZZjllemRM","YFsjuCDWE2g","1s2VkyCcWTo","2iYhmkFVD-U","d6PNxx8M-tw","AmNAsotKn_g","hm_YSXVdvBI","66MEzkdLwuE","OwcTOL9FV4g","fw3FpAkQigY","-k1NYNR34EI","TRyXRJu8mNA","NQA1fu8k8MQ","cROXqUt8DIY","dafPqEc3m6M","2auzJSBdrAA"]}
- ,{key:"kg",t:"Kshe'ehiye Gadol · When I Grow Up Podcast",c:"m",loc:["a","b","c"],files:["kg/1.mp4","kg/2.mp4","kg/3.mp4","kg/4.mp4","kg/5.mp4"],meta:"PODCAST · 5 VIDEOS"}
+ ,{key:"kg",t:"Kshe'ehiye Gadol · When I Grow Up Podcast",c:"m",loc:["a","b","c"],intro:{v:"kg/intro.mp4",d:6.2},links:[["Spotify","https://open.spotify.com/show/7Hjm9EXdIPPLJLoGHIbdX0"],["Apple Podcasts","https://podcasts.apple.com/il/podcast/id1631735175"],["YouTube","https://www.youtube.com/@when_igrow_up"]],files:["kg/1.mp4","kg/2.mp4","kg/3.mp4","kg/4.mp4","kg/5.mp4"],meta:"PODCAST · 5 VIDEOS"}
 ];
 // preview segments for single films: [start, length]
 const SEG={"1052525314":[240,30],"1059411393":[99,40],"986414888":[345,35],"1063209339":[505,35],"1223057848":[38,32],"948483991":[165,15],"1223058106":[36,30],"1223057847":[6,30],"1223064400":[5,32],"893608345":[8,82],"1038245411":[20,45],"1039025899":[9,35],"1038244348":[128,45],"1054944041":[40,45],"859532042":[160,50],"1083772199":[97,40],"1062748978":[280,40],"955416672":[90,40],"948215140":[60,35],"923674640":[120,35],"1014225242":[30,40]};
@@ -429,7 +431,7 @@ const thumb=w=>w.loc?`<span class="kg3">${w.loc.map(p=>`<video muted loop playsi
 const card=w=>{const i=w.t.indexOf(" · "),k=i>0?w.t.slice(0,i):"",n=i>0?w.t.slice(i+3):w.t;
  const head=w.key==="fl"?"FULLY LOADED":(k?k+" · "+n:n);
  const meta=w.meta?w.meta:w.key==="fl"?"NARRATIVE · AWARD WINNER":w.yt?"PODCAST · "+w.seq.length+" EPISODES":w.seq&&w.seq.length>1?CAT[w.c].split(" &")[0]+" · "+w.seq.length+" FILMS":CAT[w.c].split(" &")[0];
- return `<button class="w" type="button" data-k="${esc(w.key||w.id)}">${w.sec?`<span class="sec">${esc(w.sec)}</span>`:""}<span class="im"><span class="ph">${esc(n)}</span>${thumb(w)}<span class="pv"></span></span><h3>${esc(head.toUpperCase())}</h3><span class="meta"><span>${meta}</span><b>PLAY →</b></span>${w.laurels?`<span class="lau">${w.laurels.map(l=>`<img src="laurels/${l}.png" alt="" loading="lazy">`).join("")}</span>`:""}</button>`};
+ const b=`<button class="w" type="button" data-k="${esc(w.key||w.id)}">${w.sec?`<span class="sec">${esc(w.sec)}</span>`:""}<span class="im"><span class="ph">${esc(n)}</span>${thumb(w)}${w.intro?`<span class="intro on">${w.intro.v?`<video muted playsinline preload="auto" src="${w.intro.v}"></video>`:`<img alt="" src="${w.intro.i}">`}</span>`:""}<span class="pv"></span></span><h3>${esc(head.toUpperCase())}</h3><span class="meta"><span>${meta}</span><b>PLAY →</b></span>${w.laurels?`<span class="lau">${w.laurels.map(l=>`<img src="laurels/${l}.png" alt="" loading="lazy">`).join("")}</span>`:""}</button>`;return w.links?`<div class="cw">${b}<span class="lnk">${w.links.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}</span></div>`:b};
 
 // ---------- muted previews, mounted only while a card is on screen ----------
 const BG={background:true,muted:true,autoplay:true,loop:true,dnt:true,quality:"360p",autopause:false};
@@ -474,10 +476,17 @@ const MOUNT={
   let i=0;L[0].classList.add("on");setTimeout(()=>ready(pv),1800);
   st.t=setInterval(()=>{L[i].classList.remove("on");i=(i+1)%L.length;L[i].classList.add("on")},3800)}
 };
+const istate=new WeakMap();
+const runIntro=(btn,w)=>{if(!w.intro||istate.has(btn))return;const el=btn.querySelector(".intro");if(!el)return;
+ const vids=[...btn.querySelectorAll(".kg3 video")],iv=el.querySelector("video"),S={};istate.set(btn,S);
+ const show=()=>{el.classList.add("on");vids.forEach(v=>{v.pause();try{v.currentTime=0}catch(e){}});if(iv){try{iv.currentTime=0}catch(e){}iv.play().catch(()=>{})}S.t=setTimeout(hide,w.intro.d*1000)};
+ const hide=()=>{el.classList.remove("on");vids.forEach(v=>v.play().catch(()=>{}));S.t=setTimeout(show,15000)};
+ show()};
+const stopIntro=btn=>{const S=istate.get(btn);if(S){clearTimeout(S.t);istate.delete(btn)}};
 const state=new WeakMap();
-const mount=btn=>{const w=byKey(btn.dataset.k),pv=btn.querySelector(".pv");if(!w||w.poster||w.loc||state.has(btn))return;
+const mount=btn=>{const w=byKey(btn.dataset.k),pv=btn.querySelector(".pv");if(w)runIntro(btn,w);if(!w||w.poster||w.loc||state.has(btn))return;
  const st={p:[],t:0};state.set(btn,st);(MOUNT[w.mode]||MOUNT.single)(w,pv,st);if(hasV()||w.yt)st.f=setTimeout(()=>pv.classList.add("ok"),6000)};
-const unmount=btn=>{const st=state.get(btn);if(!st)return;clearInterval(st.t);clearTimeout(st.t);clearTimeout(st.f);clearTimeout(st.g);clearInterval(st.k);st.p.forEach(p=>p.destroy().catch(()=>{}));
+const unmount=btn=>{stopIntro(btn);const st=state.get(btn);if(!st)return;clearInterval(st.t);clearTimeout(st.t);clearTimeout(st.f);clearTimeout(st.g);clearInterval(st.k);st.p.forEach(p=>p.destroy().catch(()=>{}));
  const pv=btn.querySelector(".pv");pv.innerHTML="";pv.className="pv";state.delete(btn)};
 const io=LIVE&&"IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches?new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?mount(e.target):unmount(e.target)),{rootMargin:"1000px 0px"}):null;
 
