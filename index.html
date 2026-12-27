@@ -107,6 +107,7 @@ button{font:inherit;color:inherit}
 .w .meta b{font-weight:400;color:var(--acc);opacity:0;transition:opacity .3s}
 .w:hover .meta b{opacity:1}
 .w .kg3{position:absolute;inset:0;display:flex;gap:3px;background:#000}.w .kg3 video{position:static;flex:1;min-width:0;height:100%;object-fit:cover}
+.secs{display:block}.gs+.gs{margin-top:clamp(70px,10vw,140px)}.gh{display:flex;align-items:baseline;gap:14px;font-size:clamp(22px,2.6vw,34px);font-weight:900;letter-spacing:.02em;padding-bottom:18px;margin-bottom:clamp(28px,4vw,48px);border-bottom:1px solid #2a2622}.gh span{font-size:13px;font-weight:400;color:#8a8680;letter-spacing:.1em}
 .w .sec{display:flex;align-items:center;gap:14px;margin-bottom:16px;font-size:12px;letter-spacing:.28em;color:#d9884f}.w .sec::after{content:"";flex:1;height:1px;background:#2a2622}
 .w .lau{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:14px}
 .w .lau img{height:48px;width:auto;opacity:.88}
@@ -129,7 +130,7 @@ button{font:inherit;color:inherit}
 
 <section id="work" class="pad">
   <div class="wh">
-    <h2>SELECTED WORKS</h2>
+    <h2 id="wt">SELECTED WORKS</h2>
     <div class="flt" id="flt" role="group" aria-label="Filter work">
       <button type="button" data-f="sel" aria-pressed="true">SELECTED</button>
       <button type="button" data-f="c" aria-pressed="false">COMMERCIAL</button>
@@ -484,7 +485,12 @@ const grid=document.getElementById("grid"),allB=document.getElementById("all");
 let cur="sel";
 const draw=()=>{grid.querySelectorAll(".w").forEach(b=>{io&&io.unobserve(b);unmount(b)});
  const list=cur==="sel"?SEL.map(([k,l])=>({...byKey(k),sec:l})):cur==="all"?[FL,...ALL]:cur==="f"?[FL,...ALL.filter(w=>w.c==="f")]:ALL.filter(w=>w.c===cur);
- grid.innerHTML=list.map(card).join("");allB.parentElement.style.display=cur==="sel"?"":"none";
+ const T={sel:"SELECTED WORKS",all:"ALL WORK",c:"COMMERCIAL",m:"MUSIC & PODCAST",f:"NARRATIVE"};document.getElementById("wt").textContent=T[cur]||"WORK";
+ if(cur==="all"){const SOC=new Set(["gem","g1m","gsoc","1223064400","fg"]),TV=new Set(["soho","mondial"]);
+  const kind=w=>w.c==="f"?0:w.c==="m"?(w.yt||w.loc?5:4):SOC.has(w.key||w.id)?1:TV.has(w.key||w.id)?2:3;
+  const NAMES=["FILM","SOCIAL CAMPAIGN","TV COMMERCIAL","BRANDED CONTENT","MUSIC VIDEO","PODCAST"];
+  grid.className="secs";grid.innerHTML=NAMES.map((n,i)=>{const ws=list.filter(w=>kind(w)===i);return ws.length?`<section class="gs"><h3 class="gh">${n}<span>${ws.length}</span></h3><div class="grid">${ws.map(card).join("")}</div></section>`:""}).join("")}
+ else{grid.className="grid";grid.innerHTML=list.map(card).join("")}allB.parentElement.style.display=cur==="sel"?"":"none";
  grid.querySelectorAll(".w").forEach(b=>io&&io.observe(b));
  document.querySelectorAll("#flt button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.f===cur)))};
 document.getElementById("flt").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cur=b.dataset.f;draw()}});
