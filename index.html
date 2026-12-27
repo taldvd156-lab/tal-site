@@ -494,7 +494,7 @@ const draw=()=>{grid.querySelectorAll(".w").forEach(b=>{io&&io.unobserve(b);unmo
  grid.querySelectorAll(".w").forEach(b=>io&&io.observe(b));
  document.querySelectorAll("#flt button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.f===cur)))};
 document.getElementById("flt").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cur=b.dataset.f;draw()}});
-allB.onclick=()=>{cur="all";draw()};
+allB.onclick=()=>{cur="all";draw();document.getElementById("wt").scrollIntoView({behavior:"smooth",block:"start"})};
 draw();
 addEventListener("claude:export",e=>e.detail.setRows("#grid",[FL,...ALL].map(w=>({"Work":w.t,"Category":CAT[w.c],"Link":w.href||(w.yt?"https://youtube.com/watch?v="+w.seq[0]:"https://vimeo.com/"+(w.id||w.seq[0]))}))));
 
