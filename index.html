@@ -61,7 +61,7 @@ button{font:inherit;color:inherit}
     <h1><span>TAL</span> <span>DAVIDOVICH</span></h1>
     <p>DIRECTOR / CINEMATOGRAPHER / EDITOR</p>
     <div class="row">
-      <button class="reel lat" id="reel" type="button" data-id="972237739" data-t="Showreel"><i></i>PLAY SHOWREEL</button>
+      <button class="reel lat" id="reel" type="button" data-id="1258152006" data-t="Showreel"><i></i>PLAY SHOWREEL</button>
       <small class="lat">SCROLL TO EXPLORE</small>
     </div>
   </div>
@@ -506,7 +506,7 @@ draw();
 addEventListener("claude:export",e=>e.detail.setRows("#grid",[FL,...ALL].map(w=>({"Work":w.t,"Category":CAT[w.c],"Link":w.href||(w.yt?"https://youtube.com/watch?v="+w.seq[0]:"https://vimeo.com/"+(w.id||w.seq[0]))}))));
 
 const hbg=document.getElementById("hbg");
-if(LIVE&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const f=document.createElement("iframe");f.src="https://player.vimeo.com/video/972237739?background=1&muted=1&loop=1&autoplay=1&dnt=1";f.allow="autoplay";f.title="";f.tabIndex=-1;hbg.appendChild(f)}
+if(LIVE&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const f=document.createElement("iframe");f.src="https://player.vimeo.com/video/1258152006?background=1&muted=1&loop=1&autoplay=1&dnt=1";f.allow="autoplay";f.title="";f.tabIndex=-1;hbg.appendChild(f)}
 
 // ---------- lightbox: one film, a set to step through, or the trailer ----------
 const lb=document.getElementById("lb"),lf=document.getElementById("lf"),lt=document.getElementById("lt"),lv=document.getElementById("lv"),ln=document.getElementById("ln"),lpv=document.getElementById("lpv");
