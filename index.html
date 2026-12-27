@@ -107,6 +107,7 @@ button{font:inherit;color:inherit}
 .w .meta b{font-weight:400;color:var(--acc);opacity:0;transition:opacity .3s}
 .w:hover .meta b{opacity:1}
 .w .kg3{position:absolute;inset:0;display:flex;gap:3px;background:#000}.w .kg3 video{position:static;flex:1;min-width:0;height:100%;object-fit:cover}
+.w .sec{display:flex;align-items:center;gap:14px;margin-bottom:16px;font-size:12px;letter-spacing:.28em;color:#d9884f}.w .sec::after{content:"";flex:1;height:1px;background:#2a2622}
 .w .lau{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:14px}
 .w .lau img{height:48px;width:auto;opacity:.88}
 @media(max-width:640px){.w .lau{gap:6px 12px}.w .lau img{height:38px}}
@@ -403,7 +404,7 @@ const GROUPS=[
  {key:"gem",t:"Google Gemini · Gemini for Students",c:"c",p:"2240174084-76551c8d3d3c7dd8caca6e77578c886304e1558331d20ef93e6587fe3e32778b",pp:"50% 26%",mode:"tri",v:1,
   items:[V("1256966702"),V("1256966744"),V("1256966730")],lead:1,seq:["1256966717","1256966702","1256966730","1256966665","1256966744"]},
  {key:"soho",t:"SohoAir · Commercials",c:"c",p:"2161602117-037af033e1348ab9dda9bef5715a177ada83589e605b15ca5d8f149d8072c6ad",mode:"chain",
-  items:[V("1195678967",0,6),V("1195678968",0,6),V("1195678969",0,6),V("1195678966",0,6),V("1223058071",2,10)],seq:["1195678967","1195678968","1195678969","1195678966","1223058071"]},
+  items:[V("1195678967",0,5),V("1195678969",0,5),V("1223058071",2,5)],seq:["1195678967","1195678968","1195678969","1195678966","1223058071"]},
  {key:"mondial",t:"Google · Mondial TV Commercials",c:"c",p:"2196174525-414989df288d03c636188282de423de60001e4d358c851b4859b61ac22ddef37",mode:"chain",
   items:[V("1223057930",0,6),V("1223057944",0,6),V("1223057932",0,6),V("1223057946",0,6),V("1223057899",0,6)],seq:["1223057930","1223057944","1223057932","1223057946","1223057899"]},
  {key:"gsoc",t:"Google · Social Summary 2026",c:"c",p:"2240180258-6121e66009460de3acb40dbfa45dde5082b38ceddbd2f911507fbf653eca30f1",mode:"single",
@@ -422,14 +423,14 @@ const GROUPS=[
  ,{key:"kg",t:"Kshe'ehiye Gadol · When I Grow Up Podcast",c:"m",loc:["a","b","c"],files:["kg/1.mp4","kg/2.mp4","kg/3.mp4","kg/4.mp4","kg/5.mp4"],meta:"PODCAST · 5 VIDEOS"}
 ];
 // preview segments for single films: [start, length]
-const SEG={"1052525314":[240,30],"1059411393":[99,40],"986414888":[345,35],"1063209339":[505,35],"1223057848":[38,32],"948483991":[165,35],"1223058106":[36,30],"1223057847":[6,30],"1223064400":[5,32],"893608345":[8,82],"1038245411":[20,45],"1039025899":[9,35],"1038244348":[128,45],"1054944041":[40,45],"859532042":[160,50],"1083772199":[97,40],"1062748978":[280,40],"955416672":[90,40],"948215140":[60,35],"923674640":[120,35],"1014225242":[30,40]};
+const SEG={"1052525314":[240,30],"1059411393":[99,40],"986414888":[345,35],"1063209339":[505,35],"1223057848":[38,32],"948483991":[165,15],"1223058106":[36,30],"1223057847":[6,30],"1223064400":[5,32],"893608345":[8,82],"1038245411":[20,45],"1039025899":[9,35],"1038244348":[128,45],"1054944041":[40,45],"859532042":[160,50],"1083772199":[97,40],"1062748978":[280,40],"955416672":[90,40],"948215140":[60,35],"923674640":[120,35],"1014225242":[30,40]};
 const grouped=new Set(["1256967049","1256966859","1256967393","1256966717","1256966702","1256966730","1256966665","1256966744","1223058024","1195678966","1195678967","1195678968","1195678969","1223057955","1054943562","859776050","1062770927","1223057984","1197633887","1197633889","1038245411","1038932484"]);
 const NARR=new Set(["1063209339","1052525314","986414888","955416672","1083772199","1062748978","948215140","923674640"]);
 const tag=(a,c)=>a.map(x=>({id:x[0],t:x[1],p:x[2],v:x[3],d:x[4],c,r:R[x[0]]||(x[3]?.8:16/9)}));
 const SIGNS=x=>x[0]==="893608345"?[x[0],"Tel Aviv-Yafo Municipality · Signs",x[2],x[3],x[4]]:x;
 const ALL=[...GROUPS.filter(g=>g.c==="c"),...tag(COM.filter(x=>!grouped.has(x[0])).map(SIGNS),"c"),...GROUPS.filter(g=>g.c==="m"),...tag(CLIP.filter(x=>x[0]!=="893608345"),"m"),...tag([["1063209339","In Another Day","1990269550-7051f7cd2de0ee1f7e901c275a071c211930c36cc6a3e77cc0af868201b68999",0,684],...FILM].filter(x=>NARR.has(x[0])),"f").map(w=>w.id==="1063209339"?{...w,meta:"NARRATIVE · CINEMATOGRAPHY",laurels:["mardelplata","katze"]}:w)];
 const FL={key:"fl",laurels:["tisff-audience","tisff-critics","sedicicorto","austin"],t:"Fully Loaded",c:"f",trailer:"trailer.mp4",prev:"fl-preview.mp4",poster:"fl-poster.jpg",href:"https://fullyloadedbetenmelea.netlify.app"};
-const SEL=["fl","g1m","gem","1223057848","soho","mondial","gsoc","948483991","1052525314","1063209339","jk","spot","moveo","893608345"];
+const SEL=[["fl","FILM"],["gem","SOCIAL"],["soho","COMMERCIAL"],["948483991","MUSIC VIDEO"]];
 const byKey=k=>k==="fl"?FL:ALL.find(w=>(w.key||w.id)===k);
 const CAT={c:"COMMERCIAL",m:"MUSIC VIDEO & PODCAST",f:"NARRATIVE"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -440,7 +441,7 @@ const thumb=w=>w.loc?`<span class="kg3">${w.loc.map(p=>`<video muted loop playsi
 const card=w=>{const i=w.t.indexOf(" · "),k=i>0?w.t.slice(0,i):"",n=i>0?w.t.slice(i+3):w.t;
  const head=w.key==="fl"?"FULLY LOADED":(k?k+" · "+n:n);
  const meta=w.meta?w.meta:w.key==="fl"?"NARRATIVE · AWARD WINNER":w.yt?"PODCAST · "+w.seq.length+" EPISODES":w.seq&&w.seq.length>1?CAT[w.c].split(" &")[0]+" · "+w.seq.length+" FILMS":CAT[w.c].split(" &")[0];
- return `<button class="w" type="button" data-k="${esc(w.key||w.id)}"><span class="im"><span class="ph">${esc(n)}</span>${thumb(w)}<span class="pv"></span></span><h3>${esc(head.toUpperCase())}</h3><span class="meta"><span>${meta}</span><b>PLAY →</b></span>${w.laurels?`<span class="lau">${w.laurels.map(l=>`<img src="laurels/${l}.png" alt="" loading="lazy">`).join("")}</span>`:""}</button>`};
+ return `<button class="w" type="button" data-k="${esc(w.key||w.id)}">${w.sec?`<span class="sec">${esc(w.sec)}</span>`:""}<span class="im"><span class="ph">${esc(n)}</span>${thumb(w)}<span class="pv"></span></span><h3>${esc(head.toUpperCase())}</h3><span class="meta"><span>${meta}</span><b>PLAY →</b></span>${w.laurels?`<span class="lau">${w.laurels.map(l=>`<img src="laurels/${l}.png" alt="" loading="lazy">`).join("")}</span>`:""}</button>`};
 
 // ---------- muted previews, mounted only while a card is on screen ----------
 const BG={background:true,muted:true,autoplay:true,loop:true,dnt:true,quality:"360p",autopause:false};
@@ -466,7 +467,7 @@ const triGroup=(host,ids,r,st,starts,lead=0,endAt=0)=>{host.classList.add("trio"
    last=t}).catch(()=>{}),250)})};
 const MOUNT={
  single(w,pv,st){if(!hasV())return;const it=w.items?w.items[0]:V(w.id,...(SEG[w.id]||[0,0]));const {l,d}=layer(pv,R[it.id]||w.r);l.classList.add("on");
-  const p=vplayer(d,it.id);st.p.push(p);p.ready().then(()=>it.start?p.setCurrentTime(it.start):0).then(()=>{keepSeg(p,it.start,it.len);ready(pv)}).catch(()=>{})},
+  const p=vplayer(d,it.id);st.p.push(p);p.ready().then(()=>it.start?p.setCurrentTime(it.start):0).then(()=>{keepSeg(p,it.start,Math.min(it.len||15,15));ready(pv)}).catch(()=>{})},
  layers(w,pv,st){if(!hasV())return;const L=w.items.map(it=>{
   if(it.tri){const l=document.createElement("div");l.className="ly trih";pv.appendChild(l);return {l,hold:it.hold||5200,seek:()=>l._seek&&l._seek(),p:triGroup(l,it.tri,it.r,st,it.starts).catch(()=>{})}}
   const {l,d}=layer(pv,R[it.id]);const p=vplayer(d,it.id);st.p.push(p);
@@ -495,7 +496,7 @@ const io=LIVE&&"IntersectionObserver" in window&&!matchMedia("(prefers-reduced-m
 const grid=document.getElementById("grid"),allB=document.getElementById("all");
 let cur="sel";
 const draw=()=>{grid.querySelectorAll(".w").forEach(b=>{io&&io.unobserve(b);unmount(b)});
- const list=cur==="sel"?SEL.map(byKey):cur==="all"?[FL,...ALL]:cur==="f"?[FL,...ALL.filter(w=>w.c==="f")]:ALL.filter(w=>w.c===cur);
+ const list=cur==="sel"?SEL.map(([k,l])=>({...byKey(k),sec:l})):cur==="all"?[FL,...ALL]:cur==="f"?[FL,...ALL.filter(w=>w.c==="f")]:ALL.filter(w=>w.c===cur);
  grid.innerHTML=list.map(card).join("");allB.parentElement.style.display=cur==="sel"?"":"none";
  grid.querySelectorAll(".w").forEach(b=>io&&io.observe(b));
  document.querySelectorAll("#flt button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.f===cur)))};
