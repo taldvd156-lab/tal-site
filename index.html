@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b0d10;--ink:#e8ebee;--mute:#7c838b;--line:#1b1f25;--acc:#9cc3d5}
+:root{color-scheme:dark;--bg:#0b0d10;--ink:#e8ebee;--mute:#7c838b;--line:#1b1f25;--acc:#c9a45c}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 Archivo,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -51,7 +51,7 @@ button{font:inherit;color:inherit}
 .hero p{margin:14px 0 0;font-size:clamp(15px,1.6vw,19px);letter-spacing:.14em;font-weight:400;color:#cfccc6}
 .hero .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:28px}
 .reel{display:inline-flex;align-items:center;gap:12px;background:none;border:1px solid #ffffff40;border-radius:999px;min-height:46px;padding:0 20px 0 22px;cursor:pointer;font-size:14px;letter-spacing:.08em;transition:border-color .2s,background .2s}
-.reel:hover{border-color:var(--acc);background:#9cc3d514}
+.reel:hover{border-color:var(--acc);background:#c9a45c14}
 .reel i{width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent var(--acc)}
 .hero small{color:var(--mute);font-size:12px;letter-spacing:.2em}
 </style>
@@ -73,7 +73,7 @@ button{font:inherit;color:inherit}
 .flt{display:flex;flex-wrap:wrap;gap:6px;padding:5px;border:1px solid var(--line);border-radius:999px}
 .flt button{background:none;border:1px solid transparent;border-radius:999px;min-height:40px;padding:0 18px;font-size:14px;color:var(--mute);cursor:pointer;transition:color .2s,border-color .2s}
 .flt button:hover{color:var(--ink)}
-.flt button[aria-pressed=true]{color:var(--acc);border-color:#9cc3d580;background:#9cc3d512}
+.flt button[aria-pressed=true]{color:var(--acc);border-color:#c9a45c80;background:#c9a45c12}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,3vw,40px);row-gap:clamp(40px,6vw,80px)}
 .grid>:nth-child(even){margin-top:clamp(40px,8vw,110px)}
 .w{display:block;width:100%;background:none;border:0;padding:0;text-align:start;cursor:pointer}
@@ -108,10 +108,10 @@ button{font:inherit;color:inherit}
 .w .kg3{position:absolute;inset:0;display:flex;gap:3px;background:#000}.w .kg3 video{position:static;flex:1;min-width:0;height:100%;object-fit:cover}
 .secs{display:block}.gs+.gs{margin-top:clamp(70px,10vw,140px)}.gh{display:flex;align-items:baseline;gap:14px;font-size:clamp(22px,2.6vw,34px);font-weight:900;letter-spacing:.02em;padding-bottom:18px;margin-bottom:clamp(28px,4vw,48px);border-bottom:1px solid #222831}.gh span{font-size:13px;font-weight:400;color:#7c838b;letter-spacing:.1em}
 .w .intro{position:absolute;inset:0;z-index:3;opacity:0;transition:opacity .6s ease;background:#000;pointer-events:none}.w .intro.on{opacity:1}.w .intro img,.w .intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cw .lnk{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:12px;letter-spacing:.14em}.cw .lnk a{color:#9cc3d5;text-decoration:none}.cw .lnk a:hover{color:#e8ebee}
+.cw .lnk{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:12px;letter-spacing:.14em}.cw .lnk a{color:#c9a45c;text-decoration:none}.cw .lnk a:hover{color:#e8ebee}
 .w .meta{display:none!important}.gh span{display:none}
 .w h3{font-size:clamp(15px,1.4vw,18px)!important;font-weight:500!important;letter-spacing:.08em!important;margin-top:16px!important;line-height:1.3!important}
-.w .sec{display:flex;align-items:center;gap:14px;margin-bottom:16px;font-size:12px;letter-spacing:.28em;color:#9cc3d5}.w .sec::after{content:"";flex:1;height:1px;background:#222831}
+.w .sec{display:flex;align-items:center;gap:14px;margin-bottom:16px;font-size:12px;letter-spacing:.28em;color:#c9a45c}.w .sec::after{content:"";flex:1;height:1px;background:#222831}
 .w .lau{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:14px}
 .w .lau img{height:48px;width:auto;opacity:.88}
 @media(max-width:640px){.w .lau{gap:6px 12px}.w .lau img{height:38px}}
@@ -181,7 +181,7 @@ input[type=date]{color-scheme:dark}
 .chips input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
 .chips span{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border:1px solid #2c2c2c;border-radius:999px;color:#cfccc6;font-size:15px;cursor:pointer;transition:all .2s}
 .chips span:hover{border-color:#555}
-.chips input:checked+span{color:var(--acc);border-color:var(--acc);background:#9cc3d512}
+.chips input:checked+span{color:var(--acc);border-color:var(--acc);background:#c9a45c12}
 .chips input:focus-visible+span{outline:1px solid var(--acc);outline-offset:3px}
 .send{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#0b0d10;font:500 15px Archivo,sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
@@ -514,7 +514,7 @@ if(LIVE&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const f=documen
 const lb=document.getElementById("lb"),lf=document.getElementById("lf"),lt=document.getElementById("lt"),lv=document.getElementById("lv"),ln=document.getElementById("ln"),lpv=document.getElementById("lpv");
 let lp=null;
 const show=()=>lb.showModal?lb.showModal():lb.setAttribute("open","");
-const vframe=id=>`<iframe src="https://player.vimeo.com/video/${esc(id)}?autoplay=1&title=0&byline=0&portrait=0&color=9cc3d5&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title=""></iframe>`;
+const vframe=id=>`<iframe src="https://player.vimeo.com/video/${esc(id)}?autoplay=1&title=0&byline=0&portrait=0&color=c9a45c&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title=""></iframe>`;
 const yframe=id=>`<iframe src="https://www.youtube-nocookie.com/embed/${esc(id)}?autoplay=1&rel=0&modestbranding=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title=""></iframe>`;
 const vert=id=>(R[id]||16/9)<1;
 const playOne=(id,t,v)=>{lt.textContent=t;lv.textContent="Watch on Vimeo";lv.href="https://vimeo.com/"+id;ln.hidden=lpv.hidden=true;lb.classList.toggle("v",!!v);lf.innerHTML=vframe(id);show()};
@@ -524,7 +524,7 @@ const playSet=w=>{let i=0;const n=w.seq.length;ln.hidden=lpv.hidden=n<2;
   lb.classList.toggle("v",!w.yt&&(w.v||vert(id)));
   if(w.yt||!hasV()){if(lp){lp.destroy().catch(()=>{});lp=null}lf.innerHTML=w.yt?yframe(id):vframe(id);return}
   if(lp){lp.loadVideo(+id).then(()=>lp.play()).catch(()=>{});return}
-  lf.innerHTML="<div></div>";lp=new Vimeo.Player(lf.firstChild,{id:+id,autoplay:true,title:false,byline:false,portrait:false,color:"9cc3d5",dnt:true,playsinline:true});
+  lf.innerHTML="<div></div>";lp=new Vimeo.Player(lf.firstChild,{id:+id,autoplay:true,title:false,byline:false,portrait:false,color:"c9a45c",dnt:true,playsinline:true});
   lp.on("ended",()=>{if(i<n-1)go(i+1)})};
  ln.onclick=()=>go(i+1);lpv.onclick=()=>go(i-1);go(0);show()};
 const playTrailer=w=>{lt.textContent="Fully Loaded · Trailer";lv.textContent="Film website";lv.href=w.href;ln.hidden=lpv.hidden=true;lb.classList.remove("v");
