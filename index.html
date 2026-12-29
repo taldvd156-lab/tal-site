@@ -248,7 +248,7 @@ footer a{transition:color .2s}footer a:hover{color:var(--acc)}
     <a class="lat" href="https://wa.me/972528803331" target="_blank" rel="noopener">+972 52 880 3331</a>
     <a href="https://instagram.com/tal.davidovich" target="_blank" rel="noopener">Instagram</a>
     <a href="https://vimeo.com/user85230836" target="_blank" rel="noopener">Vimeo</a>
-    <a href="https://fullyloadedbetenmelea.netlify.app" target="_blank" rel="noopener">Fully Loaded</a>
+    <a href="https://fullyloadedshort.com/" target="_blank" rel="noopener">Fully Loaded</a>
   </nav>
   <span class="lat">© 2026 TAL DAVIDOVICH</span>
 </footer>
@@ -419,7 +419,7 @@ const NARR=new Set(["1063209339","1052525314","986414888","955416672","108377219
 const tag=(a,c)=>a.map(x=>({id:x[0],t:x[1],p:x[2],v:x[3],d:x[4],c,r:R[x[0]]||(x[3]?.8:16/9)}));
 const SIGNS=x=>x[0]==="893608345"?[x[0],"Tel Aviv-Yafo Municipality · Signs",x[2],x[3],x[4]]:x;
 const ALL=[...GROUPS.filter(g=>g.c==="c"),...tag(COM.filter(x=>!grouped.has(x[0])).map(SIGNS),"c"),...GROUPS.filter(g=>g.c==="m"),...tag(CLIP.filter(x=>x[0]!=="893608345"),"m"),...tag([["1063209339","In Another Day","1990269550-7051f7cd2de0ee1f7e901c275a071c211930c36cc6a3e77cc0af868201b68999",0,684],...FILM].filter(x=>NARR.has(x[0])),"f").map(w=>w.id==="1063209339"?{...w,meta:"NARRATIVE · CINEMATOGRAPHY",laurels:["mardelplata","katze"]}:w)];
-const FL={key:"fl",laurels:["moc","tisff-audience","tisff-critics","sedicicorto","austin"],t:"Fully Loaded",c:"f",trailer:"trailer.mp4",prev:"fl-preview.mp4",poster:"fl-poster.jpg",href:"https://fullyloadedbetenmelea.netlify.app"};
+const FL={key:"fl",laurels:["moc","tisff-audience","tisff-critics","sedicicorto","austin"],t:"Fully Loaded",c:"f",trailer:"trailer.mp4",prev:"fl-preview.mp4",poster:"fl-poster.jpg",href:"https://fullyloadedshort.com/"};
 const SEL=[["fl","FILM"],["gem","SOCIAL CAMPAIGN"],["soho","TV COMMERCIAL"],["948483991","MUSIC VIDEO"]];
 const byKey=k=>k==="fl"?FL:ALL.find(w=>(w.key||w.id)===k);
 const CAT={c:"COMMERCIAL",m:"MUSIC VIDEO & PODCAST",f:"NARRATIVE"};
